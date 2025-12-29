@@ -9,9 +9,9 @@ from langchain_core.output_parsers import StrOutputParser
 load_dotenv()
 
 # LangChain Tracing (LangSmith) Configuration
-os.environ["LANGCHAIN_TRACING_V2"] = "true" 
-os.environ["LANGCHAIN_API_KEY"] = os.getenv("LANGCHAIN_API_KEY")
-os.environ["LANGCHAIN_PROJECT"] = "Aditya_Groq_App"
+os.environ["LANGCHAIN_TRACING_V2"] = "true"
+os.environ["LANGCHAIN_API_KEY"] = st.secrets.get("LANGCHAIN_API_KEY", os.getenv("LANGCHAIN_API_KEY", ""))
+os.environ["LANGCHAIN_PROJECT"] = st.secrets.get("LANGCHAIN_PROJECT", os.getenv("LANGCHAIN_PROJECT", "Aditya_Groq_App"))
 
 #  Streamlit Page Setup
 st.set_page_config(page_title="Aditya's AI Assistant", page_icon="🚀")
@@ -29,7 +29,7 @@ prompt = ChatPromptTemplate.from_messages([
 
 # Initialize Model
 
-groq_api_key = os.getenv("GROQ_API_KEY")
+groq_api_key = st.secrets.get("GROQ_API_KEY", os.getenv("GROQ_API_KEY", ""))
 
 if groq_api_key:
     # High-speed inference model
